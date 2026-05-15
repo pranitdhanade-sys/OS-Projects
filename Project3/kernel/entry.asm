@@ -1,10 +1,10 @@
 [BITS 32]
 
+section .text
 global _start
 extern kernel_main
 
 _start:
-
     cli
 
     mov esp, stack_top
@@ -16,5 +16,9 @@ halt:
     jmp halt
 
 section .bss
-resb 8192
+align 16
+stack_bottom:
+    resb 8192
 stack_top:
+
+section .note.GNU-stack noalloc noexec nowrite progbits
